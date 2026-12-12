@@ -1,0 +1,11 @@
+*.cab
+*.msi
+*.exe
+*.pdb
+*.log
+*.zip
+*.dmg
+.DS_Store
+dist/
+macos/build/
+windows/portable/NetFloat.ico
