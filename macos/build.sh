@@ -15,7 +15,8 @@ for arch in arm64 x86_64; do
     Meter.swift main.swift "build/$arch.o" -framework AppKit -o "build/$arch"
 done
 lipo -create build/arm64 build/x86_64 -output "$bin"
-lipo -verify_arch arm64 x86_64 "$bin"
+lipo "$bin" -verify_arch arm64 x86_64
+lipo "$bin" -archs
 codesign --force --sign - "$app"
 codesign --verify --strict --verbose "$app"
 "$bin" --check
